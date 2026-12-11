@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data for UK youth labour-market transitions</title>
+  <style>
+    :root { color-scheme: light; --ink: #142a34; --muted: #485e68; --accent: #075f59; --rule: #d7e4e5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f3f7f7; color: var(--ink); font: 16px/1.56 system-ui, sans-serif; }
+    main { max-width: 1120px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px) 48px; }
+    header { padding: 38px 0 16px; }
+    h1, h2 { line-height: 1.14; letter-spacing: -.03em; }
+    h1 { font-size: clamp(31px, 5.5vw, 54px); max-width: 820px; margin: 0 0 12px; }
+    h2 { font-size: clamp(24px, 3vw, 32px); margin: 0 0 12px; }
+    p { max-width: 82ch; margin: 0 0 14px; }
+    p:last-child { margin-bottom: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+    a { color: var(--accent); text-underline-offset: .18em; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .date, .note { color: var(--muted); font-size: .91rem; }
+    section { background: #fff; border: 1px solid var(--rule); border-radius: 12px; margin: 14px 0 24px; padding: clamp(15px, 3vw, 28px); }
+    .scroll { overflow-x: auto; }
+    table { border-collapse: collapse; min-width: 700px; width: 100%; font-size: .93rem; }
+    th, td { text-align: left; vertical-align: top; padding: 9px 11px; border-bottom: 1px solid var(--rule); }
+    thead { background: #e8f2f2; }
+    tbody tr:nth-child(even) { background: #f6f9f9; }
+    tbody th { width: 23%; font-weight: 650; }
+    tbody td { width: 39%; }
+    ul { padding-left: 1.3em; margin-bottom: 0; }
+    li { margin-bottom: .6em; max-width: 82ch; }
+    @media print {
+      body { background: white; }
+      main { max-width: unset; padding: 0; }
+      section { border: 0; }
+      table { min-width: 0; }
+      tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Data for UK youth labour-market transitions</h1>
+    <p class="date">Availability checked <time datetime="2026-12-11">11 December 2026</time></p>
+    <p><strong>Start with ONS NEET and VACS02 for the aggregate analysis, and the two-quarter Labour Force Survey for individual transitions.</strong> The Millennium Cohort Study is the strongest cohort option here for following the same young people from school age into their early twenties.</p>
+    <nav aria-label="Report sections">
+      <a href="#aggregate">Aggregate datasets</a>
+      <a href="#panels">Panel microdata</a>
+      <a href="#comparison">How to use the sources together</a>
+    </nav>
+  </header>
+
+  <section id="aggregate" aria-labelledby="aggregate-title">
+    <h2 id="aggregate-title">Public aggregate datasets</h2>
+    <p>These sources extend the existing A06 education breakdown, X02 labour-market flows, AP2Y vacancy totals and LEED payroll-flow analysis.</p>
+    <div class="scroll" tabindex="0" aria-label="Aggregate dataset comparison">
+      <table>
+        <thead><tr><th scope="col">Dataset</th><th scope="col">Coverage and unit</th><th scope="col">Use in this project</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">ONS youth NEET</th>
+            <td>UK quarterly estimates for ages 16–24, with narrower age groups and breakdowns by sex. The November 2026 release covers July–September 2026.</td>
+            <td>Separate unemployed young people not in education, employment or training from inactive young people in the same category. NEET excludes some people in part-time education or training whom A06 places outside full-time education. Both series use the LFS. The NEET release includes sampling-variability tables. <a href="https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/bulletins/youngpeoplenotineducationemploymentortrainingneet/november2026">ONS bulletin and datasets</a></td>
+          </tr>
+          <tr>
+            <th scope="row">ONS A05 SA and A02 SA</th>
+            <td>UK seasonally adjusted employment, unemployment and inactivity stocks and rates. A05 provides age comparisons. A02 includes a 16–64 series.</td>
+            <td>Compare young people with older workers and match age groups and non-overlapping quarters when reconciling X02 flows to stock changes. Both come from the LFS. <a href="https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/datasets/employmentunemploymentandeconomicinactivitybyagegroupseasonallyadjusteda05sa/current">A05 SA</a> · <a href="https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/datasets/employmentunemploymentandeconomicinactivityforpeopleaged16andoverandagedfrom16to64seasonallyadjusteda02sa/current">A02 SA</a></td>
+          </tr>
+          <tr>
+            <th scope="row">ONS VACS02 and RED01 SA</th>
+            <td>UK vacancy estimates by industry and a separate seasonally adjusted series for redundancies.</td>
+            <td>See where vacancies fell and whether redundancies rose during the same period. The redundancy series measures a narrower set of job exits than X02 employment transitions. <a href="https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/datasets/vacanciesbyindustryvacs02">VACS02</a> · <a href="https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/redundancies/datasets/redundancieslevelsandratesseasonallyadjustedred01sa">RED01 SA</a></td>
+          </tr>
+          <tr>
+            <th scope="row">ONS and HMRC PAYE RTI</th>
+            <td>Monthly payroll employment and earnings, with published geography, industry and age breakdowns. The November 2026 release covers July 2014 to October 2026.</td>
+            <td>Use payroll employment by age as an administrative comparison for the A06 employment pattern. Coverage is PAYE employees. Monthly levels average daily payroll headcounts, while LEED tracks moves onto and off payroll. <a href="https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/bulletins/earningsandemploymentfrompayasyouearnrealtimeinformationuk/november2026">November bulletin and tables</a></td>
+          </tr>
+          <tr>
+            <th scope="row">ONS online job adverts by occupation</th>
+            <td>Online advert counts by local authority and SOC 2020 occupation. The posted edition covers January 2017 to September 2026.</td>
+            <td>Measure local and occupational variation in advertised labour demand. Use the corrected edition before relying on detailed cells. An ONS notice on 2 December 2026 flags an issue affecting all published tables and says a correction is planned for its December output. <a href="https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/datasets/labourdemandvolumesbystandardoccupationclassificationsoc2020uk">Dataset and notice</a></td>
+          </tr>
+          <tr>
+            <th scope="row">DfE Key Stage 4 destinations</th>
+            <td>England administrative cohorts with published sustained education, apprenticeship or employment destinations after Key Stage 4, including local-authority tables.</td>
+            <td>Check how the destinations of successive school-leaver cohorts differ. The outcome is sustained participation after a defined education stage, with England coverage. <a href="https://explore-education-statistics.service.gov.uk/find-statistics/key-stage-4-destination-measures">DfE releases</a> · <a href="https://explore-education-statistics.service.gov.uk/methodology/key-stage-4-destination-measures">Methodology</a></td>
+          </tr>
+          <tr>
+            <th scope="row">ONS real GDP</th>
+            <td>UK quarterly real GDP, series ABMI, with archived publication vintages.</td>
+            <td>Align labour-market measures to earlier economic contractions and recoveries. Use the real-time vintages if the timing of revisions matters. <a href="https://www.ons.gov.uk/economy/grossdomesticproductgdp/datasets/quarterlynationalaccounts/current">Quarterly national accounts</a> · <a href="https://www.ons.gov.uk/economy/grossdomesticproductgdp/datasets/realtimedatabaseforukgdpabmi">ABMI real-time database</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="panels" aria-labelledby="panels-title">
+    <h2 id="panels-title">Microdata that follow people over time</h2>
+    <p>UK Data Service safeguarded files require registration and an End User Licence (EUL). Controlled versions require a separate application. The availability check used public catalogues and documentation. Microdata records and realised youth sample sizes were outside this check. <a href="https://ukdataservice.ac.uk/find-data/access-conditions/">UK Data Service access conditions</a></p>
+    <div class="scroll" tabindex="0" aria-label="Microdata panel comparison">
+      <table>
+        <thead><tr><th scope="col">Dataset and access</th><th scope="col">How the panel follows people</th><th scope="col">Best use and main limitation</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">LFS Two-Quarter Longitudinal<br><span class="note">UK Data Service EUL files</span></th>
+            <td>Links respondents across adjacent quarters. The September 2026 release lists SN 9608 for January–June 2026. The preceding pair, SN 9570 for October 2025–March 2026, explicitly lists its EUL file.</td>
+            <td>Closest match to X02 for estimating moves into employment, unemployment or inactivity by age. Check whether both observations carry the education detail needed to flag leaving education, and use longitudinal weights. ONS reports reduced linked-sample precision in the April–June 2026 quarter. <a href="https://ukdataservice.ac.uk/2026/09/04/latest-data-collections-and-new-editions-4-september-2026/">SN 9608 release</a> · <a href="https://datacatalogue.ukdataservice.ac.uk/studies/study/9570">SN 9570 catalogue</a> · <a href="https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/articles/labourforcesurveyqualityupdate/october2026">ONS quality update</a></td>
+          </tr>
+          <tr>
+            <th scope="row">LFS Five-Quarter Longitudinal<br><span class="note">UK Data Service EUL files</span></th>
+            <td>Five quarterly observations span about a year from the first to the fifth interview. SN 9609 covers April 2025–June 2026. An earlier release, SN 9530, explicitly documents EUL access.</td>
+            <td>Distinguish a brief spell outside employment from continued non-employment across observed quarters. Restricting to all five interviews can leave small youth subsamples. <a href="https://ukdataservice.ac.uk/2026/09/04/latest-data-collections-and-new-editions-4-september-2026/">SN 9609 release</a> · <a href="https://datacatalogue.ukdataservice.ac.uk/studies/study/9530">Five-quarter design</a> · <a href="https://doc.ukdataservice.ac.uk/doc/9530/read9530.htm">EUL documentation</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Millennium Cohort Study<br><span class="note">UK Data Service EUL main files</span></th>
+            <td>UK birth cohort born around 2000–02. Age 17 interviews were in 2018, and age 23 interviews were in 2023–25. The study begins in infancy and includes childhood and family characteristics.</td>
+            <td>Follow young people from school age into work or further study and compare outcomes by prior qualifications and family background. The six-year gap between these sweeps limits direct observation of short spells. This is one birth cohort. <a href="https://datacatalogue.ukdataservice.ac.uk/studies/study/8682">Age 17, SN 8682</a> · <a href="https://datacatalogue.ukdataservice.ac.uk/studies/study/9509">Age 23, SN 9509</a> · <a href="https://cls.ucl.ac.uk/millennium-cohort-study-age-23-data-now-available/">UCL data release</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Understanding Society (UKHLS)<br><span class="note">UK Data Service EUL, SN 6614</span></th>
+            <td>Annual UK household panel. The catalogue edition checked covers waves 1–15, 2009–2024, and includes a separately harmonised British Household Panel Survey for 1991–2009.</td>
+            <td>Follow several cohorts and examine employment histories, earnings and household background over longer horizons. For narrow youth groups, check sample size and which dates are released under the EUL before using the histories to time transitions. <a href="https://datacatalogue.ukdataservice.ac.uk/studies/study/6614">Catalogue</a> · <a href="https://www.understandingsociety.ac.uk/wp-content/uploads/documentation/user-guides/6614_main_survey_user_guide.pdf">Main survey user guide</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Next Steps (LSYPE)<br><span class="note">UK Data Service EUL, SN 5545</span></th>
+            <td>England school cohort born mainly in 1989–90. Annual interviews from about age 14 to 19–20, then at ages 25 and 32.</td>
+            <td>Study school-leaving and early work around the financial crisis, with follow-up into adulthood. Its single England cohort gives a historical comparison with the younger Millennium Cohort Study, subject to harmonising measures and survey timing. <a href="https://datacatalogue.ukdataservice.ac.uk/studies/study/5545">Catalogue</a> · <a href="https://cls.ucl.ac.uk/cls-studies/next-steps/">Study design</a></td>
+          </tr>
+          <tr>
+            <th scope="row">APS Two-Year Longitudinal<br><span class="note">UK Data Service, SN 9602</span></th>
+            <td>Matched Annual Population Survey observations across two annual files. The August 2026 release lists January 2024–December 2025.</td>
+            <td>Check annual employment or participation changes and whether the available geography supports larger regional comparisons. Annual comparisons leave short spells between observations unobserved. Check the file’s access conditions and geographic detail when ordering. <a href="https://ukdataservice.ac.uk/2026/08/21/latest-data-collections-and-new-editions-21-august-2026/">Release listing</a> · <a href="https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/methodologies/annualpopulationsurveyapsqmi">ONS APS methodology</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Longitudinal Education Outcomes<br><span class="note">Controlled access, ONS Secure Research Service</span></th>
+            <td>Links education records to employment, earnings and benefits. The school-cohort component is built around participation in education in England. Coverage varies by education component.</td>
+            <td>Large-scale analysis of recorded employment and earnings after study, with detailed qualifications. Identifying survey-style unemployment or inactivity requires information about search and availability, which administrative payroll and benefits records alone cannot establish. <a href="https://www.gov.uk/government/publications/longitudinal-education-outcomes-leo-dataset/longitudinal-education-outcomes-leo-data">DfE coverage</a> · <a href="https://www.gov.uk/guidance/apply-to-access-the-longitudinal-education-outcomes-leo-dataset">Access application</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Annual Survey of Hours and Earnings<br><span class="note">Controlled access, SN 6689</span></th>
+            <td>Annual linked employee earnings and hours records. The catalogue edition checked covers 1997–2025 and contains a panel file.</td>
+            <td>Study pay progression and job changes among observed employees. Use LFS or a cohort survey to interpret transitions out of employee work. <a href="https://doc.ukdataservice.ac.uk/doc/6689/read6689.htm">Panel documentation</a> · <a href="https://ukdataservice.ac.uk/find-data/access-conditions/secure-application-requirements/apply-to-access-ons-data/">Secure access route</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">The aggregate LEED tables are public. In November 2026, ONS described researcher access to the underlying linked employer–employee records as an area to explore. Treat the public tables as the available LEED input at this stage. <a href="https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/articles/newinsightsonlabourmarketdynamicsfromuklinkedemployeremployeedataleed/latest">ONS LEED release</a></p>
+  </section>
+
+  <section id="comparison" aria-labelledby="comparison-title">
+    <h2 id="comparison-title">How to use the sources together</h2>
+    <ul>
+      <li><strong>Recent youth outcomes.</strong> Add NEET by unemployment and inactivity status alongside A06. Compare ages 18–24 with ages 25–34 in A05 and PAYE RTI where the published age bands align.</li>
+      <li><strong>Short-run transitions.</strong> Start from age and labour-market status in the first LFS interview, then measure employment in the next. Use education status in both interviews where available. Report unweighted cell counts and longitudinally weighted estimates. Earlier work history or a job-start measure is needed to distinguish a first job from a return to employment.</li>
+      <li><strong>Medium-run outcomes.</strong> Use the Millennium Cohort Study for education at age 17 and outcomes around age 23. Understanding Society offers a route to compare multiple cohorts and follow annual outcomes. LEO is relevant if the analysis needs dense administrative earnings histories and an England-focused education cohort.</li>
+    </ul>
+    <p class="note">Job adverts measure posted demand, and survey panels measure realised transitions. Testing why a particular applicant lost out to another worker would require evidence on applicants and employers’ hiring decisions.</p>
+  </section>
+</main>
+</body>
+</html>

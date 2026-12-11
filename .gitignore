@@ -53,3 +53,13 @@ rsconnect/
 src/*.o
 src/*.so
 src/*.dll
+
+# Local research data and generated results
+/data/raw/
+/data/processed/
+/results/
+/reports/uk_labour_market/index.html
+/reports/uk_labour_market_????????/index.html
+/reports/????????_uk_youth_labour_market_by_education_status.html
+__pycache__/
+.venv/

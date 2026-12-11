@@ -1,0 +1,2 @@
+matplotlib==3.11.2
+python-calamine==0.10.0

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UK labour market | Youth and full-time education</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #142a34;
+      --muted: #4e606b;
+      --accent: #086f69;
+      --rule: #dae4e6;
+      --paper: #f3f7f7;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.6 system-ui, sans-serif; }
+    main { max-width: 1080px; margin: auto; padding: 0 clamp(16px, 4vw, 54px) 46px; }
+    header { padding: clamp(24px, 6vw, 62px) 0 24px; }
+    h1, h2 { line-height: 1.13; letter-spacing: -.035em; }
+    h1 { max-width: 760px; margin: 0 0 16px; font-size: clamp(33px, 6vw, 54px); }
+    h2 { margin: 0 0 15px; font-size: clamp(24px, 4vw, 32px); }
+    p { max-width: 78ch; margin: 0 0 16px; }
+    p:last-child { margin-bottom: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 19px; }
+    a { color: #075954; text-underline-offset: .17em; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    section { border: 1px solid var(--rule); background: white; border-radius: 14px; padding: clamp(15px, 3.7vw, 32px); margin: 14px 0 22px; }
+    .fig-scroll, .table-scroll { overflow-x: auto; }
+    figure { margin: 22px 0; }
+    figure img { display: block; width: 100%; height: auto; min-width: 620px; }
+    figcaption, .note { color: var(--muted); font-size: .91rem; margin-top: 10px; }
+    table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: .92rem; font-variant-numeric: tabular-nums; }
+    caption { text-align: left; font-weight: 650; padding-bottom: 8px; }
+    th, td { text-align: right; padding: .55em .65em; border-bottom: 1px solid var(--rule); }
+    th:first-child { text-align: left; }
+    th[scope="row"] { font-weight: 550; }
+    thead, tbody tr:nth-child(even) { background: #f3f7f7; }
+    @media print {
+      body { background: white; }
+      main { max-width: unset; padding: 0; }
+      section { border: 0; }
+      figure, table { break-inside: avoid; }
+      figure img, table { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>UK youth unemployment and full-time education</h1>
+    <p class="note">Report dated <time datetime="${report_date_iso}">${report_date_label}</time></p>
+    <p>Unemployment among 16–24-year-olds rose in both education groups. Outside full-time education, a smaller share was employed and a larger share was economically inactive than in 2019.</p>
+    <nav aria-label="Report sections">
+      <a href="#youth">Youth outcomes</a>
+      <a href="#flows">Wider labour market</a>
+      <a href="#methods">Data and definitions</a>
+    </nav>
+  </header>
+
+  <section id="youth" aria-labelledby="youth-heading">
+    <h2 id="youth-heading">Labour-market status by education</h2>
+    <p>Between 2019 and the four quarters through September 2026, unemployment rose from <strong>${education_unemployment_before} to ${education_unemployment_recent}</strong> among young people in full-time education who were in the labour force. Among those outside full-time education, it rose from <strong>${outside_unemployment_before} to ${outside_unemployment_recent}</strong>.</p>
+    <p>Outside full-time education, employment fell from <strong>${outside_employment_before} to ${outside_employment_recent}</strong> of the group and inactivity rose from <strong>${outside_inactivity_before} to ${outside_inactivity_recent}</strong>. Across all economically inactive 16–24-year-olds, <strong>${education_inactivity_share}</strong> were in full-time education in the latest four-quarter window.</p>
+    <figure>
+      <div class="fig-scroll" tabindex="0" aria-label="Youth labour-market chart">
+        <img src="${youth_figure}" width="1920" height="576" alt="Quarterly employment, unemployment, and inactivity rates from 2019 to 2026 for people aged 16–24 in and outside full-time education.">
+      </div>
+      <figcaption>ONS A06 SA, seasonally adjusted, calendar quarters. The unemployment denominator is the labour force. Employment and inactivity use the entire education group.</figcaption>
+    </figure>
+    <div class="table-scroll" tabindex="0" aria-label="Youth labour-market comparison">
+      <table>
+        <caption>Rates for people aged 16–24</caption>
+        <thead>
+          <tr><th scope="col">Group and measure</th><th scope="col">2019 average</th><th scope="col">2022 average</th><th scope="col">Four quarters to Sep 2026</th><th scope="col">Jul–Sep 2026</th></tr>
+        </thead>
+        <tbody>
+          ${youth_rows}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="flows" aria-labelledby="flows-heading">
+    <h2 id="flows-heading">How this fits the wider labour market</h2>
+    <p>Vacancies, job finding, and job-to-job mobility were lower than in 2019. Overall exits from employment were close to their 2019 rate. The comparison below uses X02 flows for ages 16–64, except its job-to-job series, which covers ages 16–69.</p>
+    <div class="table-scroll" tabindex="0" aria-label="Whole-economy comparison">
+      <table>
+        <caption>Vacancies and quarterly labour-market flows</caption>
+        <thead>
+          <tr><th scope="col">Measure</th><th scope="col">2019 average</th><th scope="col">2022 average</th><th scope="col">Four quarters to Sep 2026</th><th scope="col">Jul–Sep 2026</th></tr>
+        </thead>
+        <tbody>
+          ${flow_rows}
+        </tbody>
+      </table>
+    </div>
+    <figure>
+      <div class="fig-scroll" tabindex="0" aria-label="Wider labour-market chart">
+        <img src="${flows_figure}" width="2070" height="1314" alt="Vacancies, survey employment entries, job moves and employment exits, and monthly payroll flows since 2015.">
+      </div>
+      <figcaption>Payroll data through February 2026. Survey and vacancy data through September 2026.</figcaption>
+    </figure>
+  </section>
+
+  <section id="methods" aria-labelledby="methods-heading">
+    <h2 id="methods-heading">Data and definitions</h2>
+    <p>A06 measures how many people were in each labour-market and education category. It includes students with jobs and students who qualify as unemployed. Outside full-time education includes people in part-time education or training. The series describe each group's status. Measuring moves into a first job requires linked observations.</p>
+    <p>The period averages give equal weight to the four non-overlapping calendar quarters. The share of inactive young people in full-time education divides the average number of inactive people in full-time education by the average number of inactive people aged 16–24. The A06 workbook flags a reweighting break at the start of 2019. The A06 comparisons start at that point, and the survey estimates remain subject to sampling variation.</p>
+    <p><a href="https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/datasets/educationalstatusandlabourmarketstatusforpeopleagedfrom16to24seasonallyadjusteda06sa/current">A06 education data</a> ·
+      <a href="https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/datasets/labourforcesurveyflowsestimatesx02/current">X02 survey flows</a> ·
+      <a href="https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/ap2y/lms">AP2Y vacancies</a> ·
+      <a href="https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/datasets/jobhiresseparationsandjobtojobflowsfromleedsummarystatisticsuk">LEED payroll flows</a></p>
+    <p class="note"><a href="../results/tables/uk_youth_education.csv">Youth results CSV</a> ·
+      <a href="../data/processed/youth_education_quarterly.csv">Quarterly youth series CSV</a> ·
+      <a href="../results/tables/uk_labour_flows.csv">Labour-market flows CSV</a></p>
+  </section>
+</main>
+</body>
+</html>
